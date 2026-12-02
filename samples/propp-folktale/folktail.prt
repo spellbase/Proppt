@@ -1,0 +1,252 @@
+/* Fairy Tale */
+
+FairyTale ::= [InitialSituation?, Preparation?, Move+]
+
+InitialSituation ::= {initialSituation}
+
+initialSituation ::= <Introduces the characters, their circumstances,
+                      and the state of affairs preceding the action>
+    /Once upon a time there lived a king who had three sons./
+
+
+/* Preparation: Functions I–VII */
+
+Preparation ::= [
+    {absentation}?,
+    {interdiction}?,
+    {violation}?,
+    {reconnaissance}?,
+    {delivery}?,
+    {trickery}?,
+    {complicity}?
+]
+
+absentation ::= <A family member leaves home>
+    /The merchant set out on a long journey./
+
+interdiction ::= <A character receives a prohibition or instruction>
+    /Do not open the seventh door./
+
+violation ::= <A character disregards the prohibition or instruction>
+    /The youngest son opened the seventh door./
+
+reconnaissance ::= <The villain seeks information about a potential victim>
+    /The witch asked where the princess lived./
+
+delivery ::= <The villain obtains information about the potential victim>
+    /The servant disclosed where the princess slept./
+
+trickery ::= <The villain deceives a character to gain control
+              over the character or their possessions>
+    /The witch disguised herself as an old beggar./
+
+complicity ::= <The deceived character inadvertently assists the villain>
+    /The princess invited the witch into the palace./
+
+
+/* Move: Functions VIII–XXXI */
+
+Move ::= [
+    Complication,
+    {mediation}?,
+    {counteraction}?,
+    {departure}?,
+    DonorSequence?,
+    {guidance}?,
+    {struggle}?,
+    {branding}?,
+    {victory}?,
+    {liquidation}?,
+    {return}?,
+    {pursuit}?,
+    {rescue}?,
+    {unrecognizedArrival}?,
+    {unfoundedClaims}?,
+    {difficultTask}?,
+    {solution}?,
+    {recognition}?,
+    {exposure}?,
+    {transfiguration}?,
+    {punishment}?,
+    {wedding}?
+]
+
+    <A move originates in villainy or lack and develops towards
+     a narrative resolution.
+
+     Each function must contribute to the development or
+     resolution of the originating complication.
+
+     The final function must provide a resolution to the move.>
+
+
+/* VIII. Villainy or Lack */
+
+Complication ::= {villainy | lack}
+
+villainy ::= <The villain harms a character or deprives
+              a character of something>
+    /The dragon abducted the princess./
+
+lack ::= <A character needs or desires something absent>
+    /The king longed for the apples of youth./
+
+
+/* IX. Mediation */
+
+mediation ::= <The complication becomes known, prompting
+               a request, command, or dispatch>
+    /The king summoned his sons and asked them to find
+     the missing princess./
+
+
+/* X. Beginning Counteraction */
+
+counteraction ::= <The seeker decides to remedy the complication>
+    /The youngest prince volunteered to rescue her./
+
+
+/* XI. Departure */
+
+departure ::= <The hero leaves home>
+    /At dawn, the prince mounted his horse and rode away./
+
+
+/* Donor Sequence: Functions XII–XIV */
+
+DonorSequence ::= [
+    {donorTest}?,
+    {heroReaction}?,
+    {magicalAgent}?
+]
+
+donorTest ::= <The donor presents the hero with a test,
+               request, challenge, or ordeal>
+    /An old woman asked the prince to share his last loaf./
+
+heroReaction ::= <The hero responds to the donor>
+    /The prince gave the old woman half his bread./
+
+magicalAgent ::= <The hero acquires supernatural assistance>
+    /The old woman gave him a sword that could cut through stone./
+
+
+/* XV. Guidance */
+
+guidance ::= <The hero reaches or is directed towards
+              the location of the object of the quest>
+    /An eagle carried the prince beyond the mountains./
+
+
+/* XVI. Struggle */
+
+struggle ::= <The hero directly confronts the villain>
+    /The prince fought the dragon./
+
+
+/* XVII. Branding */
+
+branding ::= <The hero receives a distinguishing mark or token>
+    /The princess tied her golden ribbon around his wrist./
+
+
+/* XVIII. Victory */
+
+victory ::= <The villain is overcome>
+    /The prince defeated the dragon./
+
+
+/* XIX. Liquidation */
+
+liquidation ::= <The original harm or lack is remedied>
+    /The prince freed the princess from captivity./
+    /The prince obtained the apples of youth./
+
+
+/* XX. Return */
+
+return ::= <The hero travels back>
+    /The prince set out for his father's kingdom./
+
+
+/* XXI. Pursuit */
+
+pursuit ::= <A hostile character pursues the hero>
+    /The dragon's mother pursued the prince./
+
+
+/* XXII. Rescue */
+
+rescue ::= <The hero escapes or receives protection from pursuit>
+    /The prince threw a magical comb behind him,
+     and a forest sprang up in the pursuer's path./
+
+
+/* XXIII. Unrecognized Arrival */
+
+unrecognizedArrival ::= <The hero arrives somewhere without
+                         being recognized>
+    /The prince returned to the kingdom dressed as a beggar./
+
+
+/* XXIV. Unfounded Claims */
+
+unfoundedClaims ::= <A false hero claims achievements
+                     or rewards belonging to the hero>
+    /The elder brothers claimed that they had rescued
+     the princess./
+
+
+/* XXV. Difficult Task */
+
+difficultTask ::= <The hero is presented with a demanding task>
+    /The king promised his daughter to whoever could
+     lift the enchanted sword./
+
+
+/* XXVI. Solution */
+
+solution ::= <The hero accomplishes the difficult task>
+    /The prince lifted the enchanted sword./
+
+
+/* XXVII. Recognition */
+
+recognition ::= <The hero's identity or achievements
+                 become established>
+    /The princess recognized the golden ribbon
+     around the beggar's wrist./
+
+
+/* XXVIII. Exposure */
+
+exposure ::= <The deception of the false hero or villain
+               becomes known>
+    /The princess revealed that the elder brothers
+     had abandoned the youngest prince./
+
+
+/* XXIX. Transfiguration */
+
+transfiguration ::= <The hero acquires a transformed appearance>
+    /The beggar's rags turned into magnificent royal garments./
+
+
+/* XXX. Punishment */
+
+punishment ::= <The villain or false hero suffers punishment>
+    /The king banished the elder brothers from his kingdom./
+
+
+/* XXXI. Wedding */
+
+wedding ::= marriage | accession | finalReward
+
+marriage ::= <The hero marries>
+    /The prince married the princess./
+
+accession ::= <The hero attains sovereign status>
+    /The prince became king./
+
+finalReward ::= <The hero receives a reward concluding the tale>
+    /The king bestowed half his kingdom upon the prince./

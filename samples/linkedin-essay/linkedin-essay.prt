@@ -1,0 +1,449 @@
+/* Composition */
+
+Composition ::= [
+    Appetizer $size(10%), 
+    Soup $size(25%), 
+    Entrée $size(50%), 
+    Dessert $size(15%)
+]
+
+/* Appetizer */
+
+Appetizer ::= [Exciter, {relaxer, promise}]
+    /I'm completely done with recruiting in 2026.
+     100,500 job applications last month. Zero interviews.
+     I want to talk about what's wrong with recruiting today,
+     from AI screening to the disappearance of human feedback./
+
+Exciter ::= absurd | appeal | attack | buzzword | curveball | sentiment | $etc
+
+absurd ::= <An absurd or bizarre claim>
+    /Plumbers rule the world./
+    /Cats are aliens./
+
+appeal ::= <A direct request to the reader for help or advice>
+    /I need your help./
+    /Can anyone explain what is going on?/
+
+attack ::= <A provocative statement that challenges the reader's confidence>
+    /You will never get rich./
+    /You've never made a single choice on your own./
+
+buzzword ::= <A trendy term or hype-driven statement>
+    /AI changes everything./
+    /Blockchain disrupts trust./
+
+curveball ::= <An unexpected, unrelated statement that catches the reader off guard>
+    /Italy is shaped like a boot, but that's not the point./
+    /A day on Venus lasts longer than a year on Venus./
+
+sentiment ::= <An expressive statement about how the author feels>
+    /I'm completely done with recruiting in 2026./
+    /I feel like the happiest mom in the world today./
+
+relaxer ::= <Context that grounds the exciter and explains why the author wrote it>
+    /100,500 job applications last month. Zero interviews./
+
+promise ::= <A preview of the main topic and the key points to be discussed>
+    /I want to talk about what's wrong with recruiting today,
+     from AI screening to the disappearance of human feedback./
+
+/* Advancement */
+
+Advancement ::= [Departure, Development?, Arrival]
+    /As we've seen, job applicants must get past automated
+     screening before a human even sees their résumés.
+     Getting past these filters requires a skill of its own:
+     tailoring a résumé to the screening algorithm.
+     A brilliant engineer may lack this skill, while a
+     mediocre engineer may have mastered it.
+     Getting a job and being good at the job have become
+     two increasingly unrelated competencies./
+
+Departure ::= {anchor+}
+
+Development ::= [Transition+]
+
+Transition ::= {basis+, increment+}
+
+Arrival ::= {culmination+}
+    /Getting a job and being good at the job have become
+     two increasingly unrelated competencies./
+
+anchor ::= <A reference, explicit or implicit, to a previously
+            introduced logeme>
+    /As we've seen, job applicants must get past automated
+     screening before a human even sees their résumés./
+
+basis ::= <A previously introduced logeme on which
+           the increment builds>
+    /Job applicants must get past automated screening./
+
+increment ::= <A new logeme logically connected to the basis>
+    /Getting past these filters requires a skill of its own:
+     tailoring a résumé to the screening algorithm./
+    /A brilliant engineer may lack this skill, while a
+     mediocre engineer may have mastered it./
+
+culmination ::= <A new logeme attained through the advancement
+                 that extends the reader's understanding
+                 beyond the point of departure>
+    /Getting a job and being good at the job have become
+     two increasingly unrelated competencies./
+>
+
+/* Soup */
+
+Soup ::= [Grounding, Problematization, Significance, IssueStatement]
+    /A company advertising a vacancy wants to find someone who
+     can do the job. An applicant wants a chance to demonstrate
+     that they can.
+
+     But when résumés are screened automatically, applicants
+     must demonstrate another skill before they can demonstrate
+     their professional competence: getting past the screening
+     algorithm.
+
+     We should distinguish between professional competence,
+     the ability to do the job, and application competence,
+     the ability to get through the recruitment process.
+     A brilliant engineer may lack the latter, while a mediocre
+     engineer may have mastered it.
+
+     For applicants, confusing these two competencies can mean
+     spending months improving skills that no recruiter will
+     ever see. For employers, it can mean rejecting people
+     they would otherwise be delighted to hire.
+
+     This distinction allows us to look at an apparent shortage
+     of qualified professionals as a possible failure of
+     the recruitment process itself.
+
+     How can a recruitment system select the most qualified
+     professionals when success in the selection process
+     depends on a different set of skills?/
+
+/* Grounding */
+
+Grounding ::= [{commonGround}, ({context} | Concept | Advancement)*]
+
+commonGround ::= <A premise connected to the Appetizer that
+                  the target audience is likely to accept>
+    /A company advertising a vacancy wants to find someone who
+     can do the job. An applicant wants a chance to demonstrate
+     that they can./
+
+context ::= <Background information necessary for the reader
+             to comprehend the subsequent logemes>
+    /In automated recruitment, résumé screening precedes
+     the assessment of professional competence./
+
+/* Problematization */
+
+Problematization ::= [(Concept | Advancement)*, Advancement]
+    <The final Arrival must expose a difficulty, inconsistency,
+     paradox, misconception, or gap in understanding that
+     makes further reasoning necessary.>
+
+/* Concept */
+
+Concept ::= {conceptIntroduction, definition?}
+
+conceptIntroduction ::= <Introduces a concept necessary
+                         for the subsequent reasoning>
+    /We should distinguish between professional competence
+     and application competence./
+
+definition ::= <Establishes the meaning of an introduced
+                concept as used throughout the composition>
+    /Application competence is the ability to get through
+     the recruitment process./
+
+/* Significance */
+
+Significance ::= [(Concept | Advancement)*, {stakes, perspectiveRationale}]
+
+stakes ::= <Establishes why resolving the problem matters
+            to the target audience>
+    /For employers, confusing these two competencies can mean
+     rejecting people they would otherwise be delighted to hire./
+
+perspectiveRationale ::= <Establishes why the author's way
+                          of looking at the subject is worth
+                          considering>
+    /This distinction allows us to look at an apparent shortage
+     of qualified professionals as a possible failure of
+     the recruitment process itself./
+
+/* IssueStatement */
+
+IssueStatement ::= {issue, issue?, issue?}
+
+issue ::= question | contradiction
+
+question ::= <A nontrivial question to be answered in Entrée>
+    /How can a recruitment system select the most qualified
+     professionals when success in the selection process
+     depends on a different set of skills?/
+
+contradiction ::= <An apparent or actual contradiction
+                   to be addressed in Entrée>
+    /Recruitment is supposed to select the most professionally
+     competent applicants, yet it may primarily select those
+     most competent at applying for jobs./
+
+/* Entrée */
+
+Entrée ::= OutcomeAdvancement |
+           [OpeningAdvancement, Advancement*, OutcomeAdvancement]
+
+    <Every issue formulated in Soup must have a corresponding
+     outcome in Entrée.
+
+     Every Advancement must contribute, directly or indirectly,
+     to at least one outcome.
+
+     Advancements may form chains, diverge into independent
+     lines of reasoning, or converge towards a common outcome.
+
+     The Departure of the first Advancement must build on
+     logemes introduced in Soup.
+
+     An outcome must be attained through preceding reasoning
+     rather than merely asserted.>
+
+    /Suppose I want to hire a pianist. I ask applicants to send
+     me their résumés, and my AI agent selects ten people whose
+     résumés most closely match the job description.
+
+     Wouldn't it be easier to ask them to play something?
+
+     With a pianist, the difference between describing one's
+     competence and demonstrating it is obvious. With an
+     accountant, a software engineer, or a technical writer,
+     the distinction is less apparent, but it still exists.
+
+     Before generative AI, preparing a convincing description
+     of one's professional experience required considerable
+     effort. It was also difficult to describe convincingly
+     something you knew little about. A résumé therefore had
+     some value as an indirect demonstration of professional
+     competence.
+
+     Generative AI has made producing such descriptions
+     remarkably easy. It can write an equally impressive
+     résumé for a brilliant engineer and for someone who
+     has never written a line of code.
+
+     Meanwhile, employers are investing in increasingly
+     sophisticated technologies for evaluating these
+     descriptions. We have AI agents writing résumés and
+     AI agents reading them. Neither needs to know whether
+     the person in question can actually do the job.
+
+     What makes this situation particularly absurd is that
+     the same technology could make direct assessment of
+     professional competence considerably cheaper. An AI
+     agent could present a technical writer with a terrible
+     instruction manual and discuss its deficiencies with
+     the applicant. The material for the discussion would
+     be the work itself rather than the applicant's account
+     of their professional achievements.
+
+     One reason employers have relied on descriptions of
+     competence is that assessing competence directly is
+     expensive. AI is simultaneously undermining the value
+     of the former and creating opportunities to reduce
+     the cost of the latter.
+
+     Perhaps the greatest opportunity AI offers recruiters
+     is to make the résumé obsolete./
+
+/* OpeningAdvancement */
+
+OpeningAdvancement ::= Advancement
+
+    <Establishes the initial direction of reasoning based
+     on logemes introduced in Soup.>
+
+    /Suppose I want to hire a pianist. I ask applicants to send
+     me their résumés, and my AI agent selects ten people whose
+     résumés most closely match the job description.
+
+     Wouldn't it be easier to ask them to play something?
+
+     With a pianist, the difference between describing one's
+     competence and demonstrating it is obvious. With an
+     accountant, a software engineer, or a technical writer,
+     the distinction is less apparent, but it still exists./
+
+/* OutcomeAdvancement */
+
+OutcomeAdvancement ::= [Departure, Development?, OutcomeArrival]
+
+    /One reason employers have relied on descriptions of
+     competence is that assessing competence directly is
+     expensive. AI is simultaneously undermining the value
+     of the former and creating opportunities to reduce
+     the cost of the latter.
+
+     Perhaps the greatest opportunity AI offers recruiters
+     is to make the résumé obsolete./
+
+OutcomeArrival ::= {outcome+}
+
+    /Perhaps the greatest opportunity AI offers recruiters
+     is to make the résumé obsolete./
+
+/* Outcome */
+
+outcome ::= resolution | nonresolution
+
+resolution ::= answer | reconciliation
+
+answer ::= <A substantiated answer to a question formulated
+            in Soup.>
+
+    /Instead of using AI to evaluate applicants' descriptions
+     of their professional competence, employers could use it
+     to assess their professional competence directly./
+
+reconciliation ::= <A substantiated resolution of a
+                    contradiction formulated in Soup.>
+
+    /The contradiction between the competencies required
+     to get a job and those required to do it arises from
+     the reliance on indirect assessment. Direct assessment
+     of professional competence reduces the significance
+     of application competence in recruitment./
+
+nonresolution ::= {obstacle+, unresolved}
+
+obstacle ::= <An established circumstance that prevents
+              the issue from being resolved at present.>
+
+    /To establish whether a screening algorithm selects
+     better engineers, we would need to know how the rejected
+     applicants would have performed had they been hired.
+     Their professional performance remains unobserved./
+
+unresolved ::= <A conclusion that the issue cannot presently
+                be resolved, based on the established obstacles.>
+
+    /Consequently, the performance of hired applicants alone
+     cannot establish whether the algorithm rejects better
+     engineers than those it selects./
+
+/* Dessert */
+
+Dessert ::= [Reprise?, Payoff]
+
+    <The Dessert must build on the outcomes attained in
+     Entrée and leave readers with something they can use,
+     enjoy, remember, or reflect upon.
+
+     Prefer a recognizable connection to the Appetizer.
+     An element introduced at the beginning of the
+     composition may acquire a new meaning, significance,
+     or emotional effect at its end.
+
+     The connection may be established through Reprise
+     or incorporated directly into Payoff.
+
+     The Dessert must not introduce an issue that requires
+     another chain of advancements to resolve.
+
+     Mere recapitulation of the composition is insufficient.>
+
+    /100,500 applications. Zero interviews.
+
+     If you're hiring technical writers, send me the worst
+     manual your company has ever published. I'd much
+     rather fix your documentation than my résumé for
+     the 100,501st time./
+
+/* Reprise */
+
+Reprise ::= {echo}
+
+echo ::= <Returns to a statement, image, sentiment, appeal,
+          anecdote, or other recognizable element of the
+          Appetizer, placing it in the context of the
+          outcomes attained in Entrée.>
+
+    /100,500 applications. Zero interviews.
+     At least now I know what competence the recruitment
+     system has been assessing./
+
+/* Payoff */
+
+Payoff ::= {reward+}
+
+reward ::= punchline | joke | advice | actionItem |
+           consolation | hope | invitation | openQuestion |
+           insight | $etc
+
+punchline ::= <A short, striking statement whose full effect
+               is made possible by the preceding composition.>
+
+    /I'd much rather fix your documentation than my résumé
+     for the 100,501st time./
+
+joke ::= <A humorous observation grounded in the subject
+          and the outcomes of the composition.>
+
+    /My AI writes applications. Their AI rejects them.
+     I wonder when the two will start negotiating salaries
+     without bothering us./
+
+advice ::= <A practical recommendation derived from
+            an outcome attained in Entrée.>
+
+    /When designing your recruitment process, ask yourself
+     whether each selection criterion measures the ability
+     to do the job or the ability to get the job./
+
+actionItem ::= <A specific action the reader can undertake
+                based on an outcome attained in Entrée.>
+
+    /Before advertising your next vacancy, prepare a
+     fifteen-minute assignment that requires applicants
+     to demonstrate an essential professional skill./
+
+consolation ::= <A consideration that alleviates the
+                 reader's frustration, anxiety, or
+                 disappointment without contradicting
+                 the outcomes attained in Entrée.>
+
+    /Being consistently rejected by a recruitment algorithm
+     does not establish that you are a bad engineer.
+     Remember which competition you've been losing./
+
+hope ::= <A desirable prospect whose plausibility follows
+          from the outcomes attained in Entrée.>
+
+    /AI might finally give professionals who are terrible
+     at selling themselves a chance to demonstrate
+     what they can actually do./
+
+invitation ::= <An invitation to contribute experience,
+                 knowledge, ideas, or judgments to the
+                 discussion initiated by the composition.>
+
+    /I'd love to hear from recruiters who have already
+     replaced résumé screening with direct assessment
+     of professional competence./
+
+openQuestion ::= <A question arising from the outcomes
+                  attained in Entrée, left to the reader
+                  for further reflection or exploration.>
+
+    /If résumés disappeared tomorrow, what would you want
+     your prospective employer to ask you to do instead?/
+
+insight ::= <A memorable interpretation or implication
+             of an outcome attained in Entrée.>
+
+    /A good recruitment system should make being good
+     at your job the best strategy for getting one./
+```
